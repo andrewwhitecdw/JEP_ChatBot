@@ -24,19 +24,20 @@
 # (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 # OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
+import sys
+
+if len(sys.argv) < 3:
+    print 'Usage: python chatbot.py [Text pickle] [TRT Model]'
+    sys.exit(1)
+
 import parser as Parser
 import numpy as np
 import pickle
-import sys
 
 sys.path.insert(0, 'src/')
 import tensorNet
 
 SEQ_LEN = 32
-
-if len(sys.argv) < 3:
-    print 'Usage: python chatbot.py [Text pickle] [TRT Model]'
-    sys.exit(0)
 
 
 with open(sys.argv[1]) as f:
