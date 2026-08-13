@@ -347,8 +347,8 @@ def inf_train_gen():
         for i in xrange(0, len(lines)-BATCH_SIZE+1, BATCH_SIZE):
             question = []
             answer = []
-            for i in xrange(i,i+BATCH_SIZE,1):
-                extra_c, extra_x = zip(*lines[i])
+            for j in xrange(i,i+BATCH_SIZE,1):
+                extra_c, extra_x = zip(*lines[j])
                 question.append([wmap[c] for c in extra_c])
                 answer.append([wmap[c] for c in extra_x])
             question = np.array(question,dtype='int32')
