@@ -36,7 +36,7 @@ SEQ_LEN = 32
 
 if len(sys.argv) < 3:
     print 'Usage: python chatbot.py [Text pickle] [TRT Model]'
-    sys.exit(0)
+    sys.exit(1)
 
 
 with open(sys.argv[1]) as f:
