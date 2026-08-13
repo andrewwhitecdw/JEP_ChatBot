@@ -44,7 +44,7 @@ def decodeData(code):
     for i in range(len(code)):
         if inv_wordmap[code[i]]=='NULL': continue
         if i == 0:
-	    sentence = inv_wordmap[code[i]]
+            sentence = inv_wordmap[code[i]]
         else:
             sentence = sentence + ' ' + inv_wordmap[code[i]]
     return sentence.replace('_undefined','_')
