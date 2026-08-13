@@ -74,7 +74,7 @@ ICudaEngine* createTrtFromUFF(char* modelpath)
 
     if (!parser->parse(modelpath, *network, nvinfer1::DataType::kFLOAT)) {
         std::cout << "[ChatBot] Fail to parse UFF model " << modelpath << std::endl;
-        exit(0);
+        exit(1);
     }
 
     builder->setMaxBatchSize(maxBatchSize);
@@ -83,7 +83,7 @@ ICudaEngine* createTrtFromUFF(char* modelpath)
     ICudaEngine* engine = builder->buildCudaEngine(*network);
     if (!engine) {
         std::cout << "[ChatBot] Unable to create engine" << std::endl;
-        exit(0);
+        exit(1);
     }
 
     network->destroy();
@@ -99,7 +99,7 @@ void prepareBuffer(ICudaEngine* engine)
 {
     if(!engine) {
         std::cout << "[ChatBot] Invaild engine. Please remember to create engine first." << std::endl;
-        exit(0);
+        exit(1);
     }
     IExecutionContext* context = engine->createExecutionContext();
 
@@ -127,7 +127,7 @@ void inference(ICudaEngine* engine,
 {
     if(!engine) {
         std::cout << "[ChatBot] Invaild engine. Please remember to create engine first." << std::endl;
-        exit(0);
+        exit(1);
     }
     IExecutionContext* context = engine->createExecutionContext();
 
