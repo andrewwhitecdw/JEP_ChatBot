@@ -31,6 +31,8 @@ import time
 
 
 global log, wordmap, inv_wordmap
+if not os.path.isdir('log'):
+    os.makedirs('log')
 log = open(time.strftime("log/parser_%Y%m%d_%H%M%S"),"w")
 
 
