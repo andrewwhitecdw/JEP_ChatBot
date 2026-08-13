@@ -95,6 +95,7 @@ def inference(question):
         context.enqueue(1, bindings, stream.handle, None)
 
         cuda.memcpy_dtoh_async(output_ot, d_ot_ot, stream)
+        stream.synchronize()
         _dec_text[0][pre_token] = 0
         pre_token = np.argmax(output_ot)
         answer[i] = pre_token
