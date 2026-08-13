@@ -107,7 +107,8 @@ void prepareBuffer(ICudaEngine* engine)
     assert(nbBindings == 11);
 
     buffers.clear();
-    buffers.reserve(nbBindings);
+    buffers.resize(nbBindings);
+    assert(buffers.size() == static_cast<size_t>(nbBindings));
 
     for( int i=0; i<nbBindings; i++ ) {
         cudaMallocManaged(&buffers[i],  getBufferSize(engine->getBindingDimensions(i),  engine->getBindingDataType(i)));
