@@ -40,7 +40,7 @@ lines = input_line_fp.readlines()
 
 for pairs in conversation:
     l = pairs.split('[')[1].split(']')[0]
-    print l
+    print(l)
     p = []
     for t in l.split('\''):
         if t.find('L') < 0: continue
@@ -48,6 +48,8 @@ for pairs in conversation:
 
     if len(p) < 2: continue
     for i in range(len(p)-1):
+        a = ''
+        b = ''
         for line in lines:
             if p[i] in line:
                 a = line.split(' +++$+++ ')[4].replace('\n','')
