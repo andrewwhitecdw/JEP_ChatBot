@@ -64,11 +64,6 @@ def LSTMEncoder(params):
 
     def unit(x, previous_hidden_state, c_prev):
         c_prev = tf.matmul(c_prev, identity)
-        k = tf.sigmoid(
-            tf.matmul(x, Wi) +
-            tf.matmul(previous_hidden_state, Ui) + bi
-        )
-
         i = tf.sigmoid(
             tf.matmul(x, Wi) +
             tf.matmul(previous_hidden_state, Ui) + bi
