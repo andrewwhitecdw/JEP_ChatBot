@@ -76,8 +76,8 @@ def inference(question):
     # encoder
     for i in range(SEQ_LEN):
         _enc_text[0][question[i]] = 1
-        cuda.memcpy_htod_async(d_in_dec, _enc_text, stream)
-        cuda.memcpy_htod_async(d_in_enc, _dec_text, stream)
+        cuda.memcpy_htod_async(d_in_enc, _enc_text, stream)
+        cuda.memcpy_htod_async(d_in_dec, _dec_text, stream)
         time.sleep(0.001)
         context.enqueue(1, bindings, stream.handle, None)
 
@@ -90,8 +90,8 @@ def inference(question):
 
     for i in range(SEQ_LEN):
         _dec_text[0][pre_token] = 1
-        cuda.memcpy_htod_async(d_in_dec, _enc_text, stream)
-        cuda.memcpy_htod_async(d_in_enc, _dec_text, stream)
+        cuda.memcpy_htod_async(d_in_dec, _dec_text, stream)
+        cuda.memcpy_htod_async(d_in_enc, _enc_text, stream)
         context.enqueue(1, bindings, stream.handle, None)
 
         cuda.memcpy_dtoh_async(output_ot, d_ot_ot, stream)
