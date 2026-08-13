@@ -85,7 +85,6 @@ def readCornellPair(dataset, maxline, maxlen, maxvoc):
 
     filtered_zip = []
     for l in linesZip:
-        valid = True
         lineA, lineB = zip(*l)
 
         filtered_lineA = []
@@ -102,7 +101,7 @@ def readCornellPair(dataset, maxline, maxlen, maxvoc):
             else:
                 filtered_lineB.append('_undefined')
 
-        if valid: filtered_zip.append(zip(filtered_lineA,filtered_lineB))
+        filtered_zip.append(zip(filtered_lineA,filtered_lineB))
     myprint("[ChatBot] generate word map, maxvoc="+str(maxvoc)+", len="+str(len(filtered_zip)))
     return filtered_zip, wordmap, inv_wordmap
 
@@ -117,7 +116,6 @@ def loadCornellPair(dataset, _wordmap, _inv_wordmap, maxline, maxlen, maxvoc):
 
     filtered_zip = []
     for i in range(maxline):
-        valid = True
         line = fp.readline()
         if line == '': break
         if line.find(spec)<0 or len(line.split(spec))<2: continue
@@ -142,7 +140,7 @@ def loadCornellPair(dataset, _wordmap, _inv_wordmap, maxline, maxlen, maxvoc):
             else:
                 filtered_lineB.append('_undefined')
 
-        if valid: filtered_zip.append(zip(filtered_lineA,filtered_lineB))
+        filtered_zip.append(zip(filtered_lineA,filtered_lineB))
     myprint("[ChatBot] generate word map, maxvoc="+str(maxvoc)+", len="+str(len(filtered_zip)))
     return filtered_zip
 
