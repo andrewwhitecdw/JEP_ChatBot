@@ -40,14 +40,11 @@ def myprint(line):
 
 
 def decodeData(code):
-    sentence = ''
+    words = []
     for i in range(len(code)):
         if inv_wordmap[code[i]]=='NULL': continue
-        if i == 0:
-	    sentence = inv_wordmap[code[i]]
-        else:
-            sentence = sentence + ' ' + inv_wordmap[code[i]]
-    return sentence.replace('_undefined','_')
+        words.append(inv_wordmap[code[i]])
+    return ' '.join(words).replace('_undefined','_')
 
 
 def readCornellPair(dataset, maxline, maxlen, maxvoc):
