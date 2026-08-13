@@ -198,7 +198,6 @@ def grammarParser(line):
     line = line.replace('  ',' ')
     if len(line)==0: return ''
     if line[0]==" ":
-        output = line[1:len(line)-1]
-    else:
-        output = line[0:len(line)-1]
+        line = line[1:]
+    output = line.rstrip()
     return output.lower()
