@@ -249,10 +249,6 @@ def Sample(inputs_c, inputs_x):
     predictions = tensor_array_ops.TensorArray(dtype=tf.float32, size=SEQ_LEN, dynamic_size=False, infer_shape=True)
     samples = tensor_array_ops.TensorArray(dtype=tf.int32, size=SEQ_LEN, dynamic_size=False, infer_shape=True)
 
-    output = tf.transpose(inputs_x, perm=[1,0,2])
-    output_token = tensor_array_ops.TensorArray(dtype=tf.float32,size=SEQ_LEN)
-    output_token = output_token.unstack(output)
-
     def _encoder(i, h_tm1, n_tm1):
         #stage1
         x_t = input_token.read(i)
