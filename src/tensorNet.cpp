@@ -28,6 +28,7 @@
 #include "tensorNet.h"
 #include "NvUffParser.h"
 #include <cuda_runtime.h>
+#include <cstring>
 
 using namespace nvuffparser;
 using namespace nvinfer1;
@@ -133,9 +134,7 @@ void inference(ICudaEngine* engine,
 
     for (int i=0; i<6; i++) {
         size_t size = getBufferSize(engine->getBindingDimensions(i), engine->getBindingDataType(i));
-
-        float* buffer = (float*)buffers[i];
-        for(int j=0; j<size; j++) buffer[j] = 0;
+        std::memset(buffers[i], 0, size);
     }
 
     float* _enc_text = (float*)buffers[0];
