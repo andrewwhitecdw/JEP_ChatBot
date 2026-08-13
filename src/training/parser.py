@@ -28,9 +28,15 @@ from os.path import exists
 import numpy as np
 import collections
 import time
+import os
 
 
 global log, wordmap, inv_wordmap
+try:
+    os.makedirs('log')
+except OSError:
+    if not os.path.isdir('log'):
+        raise
 log = open(time.strftime("log/parser_%Y%m%d_%H%M%S"),"w")
 
 
