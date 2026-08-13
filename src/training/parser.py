@@ -30,7 +30,6 @@ import collections
 import time
 
 
-global log, wordmap, inv_wordmap
 log = open(time.strftime("log/parser_%Y%m%d_%H%M%S"),"w")
 
 
