@@ -24,13 +24,15 @@
 # (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 # OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
-from os.path import exists
+import os
 import numpy as np
 import collections
 import time
 
 
 global log, wordmap, inv_wordmap
+if not os.path.isdir('log'):
+    os.makedirs('log')
 log = open(time.strftime("log/parser_%Y%m%d_%H%M%S"),"w")
 
 
