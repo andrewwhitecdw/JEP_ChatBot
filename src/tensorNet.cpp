@@ -101,8 +101,6 @@ void prepareBuffer(ICudaEngine* engine)
         std::cout << "[ChatBot] Invaild engine. Please remember to create engine first." << std::endl;
         exit(0);
     }
-    IExecutionContext* context = engine->createExecutionContext();
-
     int nbBindings = engine->getNbBindings();
     assert(nbBindings == 11);
 
