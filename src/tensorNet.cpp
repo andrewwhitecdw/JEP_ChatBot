@@ -172,4 +172,6 @@ void inference(ICudaEngine* engine,
         pre_token = max_index;
         data_out[i] = pre_token;
     }
+
+    context->destroy();
 }
