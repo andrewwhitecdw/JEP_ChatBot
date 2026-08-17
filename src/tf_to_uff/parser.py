@@ -190,12 +190,8 @@ def grammarParser(line):
     line = line.replace(';',' ; ')
     line = line.replace('*',' * ')
     line = line.replace(':',' : ')
-    line = line.replace('  ',' ')
-    line = line.replace('  ',' ')
-    line = line.replace('  ',' ')
-    line = line.replace('  ',' ')
-    line = line.replace('  ',' ')
-    line = line.replace('  ',' ')
+    while '  ' in line:
+        line = line.replace('  ',' ')
     if len(line)==0: return ''
     if line[0]==" ":
         output = line[1:len(line)-1]
